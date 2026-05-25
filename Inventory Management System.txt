@@ -1,0 +1,61 @@
+// Inventory Management System
+
+const inventory = [];
+
+function findProductIndex(productName) {
+  const lowerCaseName = productName.toLowerCase();
+
+  for (let i = 0; i < inventory.length; i++) {
+    if (inventory[i].name === lowerCaseName) {
+      return i;
+    }
+  }
+
+  return -1;
+}
+
+function addProduct(product) {
+  const lowerCaseName = product.name.toLowerCase();
+  const index = findProductIndex(lowerCaseName);
+
+  if (index !== -1) {
+    inventory[index].quantity += product.quantity;
+    console.log(`${lowerCaseName} quantity updated`);
+  } else {
+    inventory.push({
+      name: lowerCaseName,
+      quantity: product.quantity
+    });
+
+    console.log(`${lowerCaseName} added to inventory`);
+  }
+}
+
+function removeProduct(productName, quantity) {
+  const lowerCaseName = productName.toLowerCase();
+  const index = findProductIndex(lowerCaseName);
+
+  if (index === -1) {
+    console.log(`${lowerCaseName} not found`);
+    return;
+  }
+
+  const product = inventory[index];
+
+  if (product.quantity < quantity) {
+    console.log(
+      `Not enough ${product.name} available, remaining pieces: ${product.quantity}`
+    );
+    return;
+  }
+
+  product.quantity -= quantity;
+
+  console.log(
+    `Remaining ${product.name} pieces: ${product.quantity}`
+  );
+
+  if (product.quantity === 0) {
+    inventory.splice(index, 1);
+  }
+}

@@ -1,0 +1,33 @@
+// Range-Based LCM Calculator
+
+function smallestCommons(arr) {
+  const min = Math.min(arr[0], arr[1]);
+  const max = Math.max(arr[0], arr[1]);
+
+  let multiple = max;
+
+  while (true) {
+    let devisableByAll = true;
+
+    for (let i = min; i <= max; i++) {
+      if (multiple % i !== 0) {
+      devisableByAll = false;
+      break
+    }
+  }
+  if (devisableByAll) {
+    return multiple;
+  }
+multiple += max;
+}
+}
+
+console.log(smallestCommons([1, 5]));
+
+console.log(smallestCommons([5, 1]));
+
+console.log(smallestCommons([2, 10]));
+
+console.log(smallestCommons([1, 13]));
+
+console.log(smallestCommons([23, 18]));

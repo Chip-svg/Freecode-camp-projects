@@ -1,0 +1,109 @@
+// Playlist Remix Engine
+
+function flattenPlaylists(playlists) {
+  if (!Array.isArray(playlists)) {
+    return [];
+  }
+
+  const flattened = [];
+
+  for (let i = 0; i < playlists.length; i++) {
+    const playlist = playlists[i];
+
+    if (!Array.isArray(playlist)) {
+      continue;
+    }
+
+    for (let j = 0; j < playlist.length; j++) {
+      flattened.push({
+        ...playlist[j],
+        source: [i, j]
+      });
+    }
+  }
+
+  return flattened;
+}
+
+function scoreTracks(tracks) {
+  if (!Array.isArray(tracks)) {
+    return [];
+  }
+
+  return tracks.map(track => ({
+    ...track,
+    score: track.votes * 10 - Math.abs(track.bpm - 120)
+  }));
+}
+
+function dedupeTracks(tracks) {
+  if (!Array.isArray(tracks)) {
+    return [];
+  }
+
+  const seen = new Set();
+  const result = [];
+
+  for (const track of tracks) {
+    if (!seen.has(track.trackId)) {
+      seen.add(track.trackId);
+      result.push(track);
+    }
+  }
+
+  return result;
+}
+
+function enforceArtistQuota(tracks, maxPerArtist) {
+  if (!Array.isArray(tracks)) {
+    return [];
+  }
+
+  const counts = {};
+  const result = [];
+
+  for (const track of tracks) {
+    const artist = track.artist;
+
+    if (!counts[artist]) {
+      counts[artist] = 0;
+    }
+
+    if (counts[artist] < maxPerArtist) {
+      counts[artist]++;
+      result.push(track);
+    }
+  }
+
+  return result;
+}
+
+function buildSchedule(tracks) {
+  if (!Array.isArray(tracks)) {
+    return [];
+  }
+
+  const schedule = [];
+
+  for (let i = 0; i < tracks.length; i++) {
+    schedule.push({
+      slot: i + 1,
+      trackId: tracks[i].trackId
+    });
+  }
+
+  return schedule;
+}
+
+function remixPlaylist(playlists, maxPerArtist) {
+  return buildSchedule(
+    enforceArtistQuota(
+      dedupeTracks(
+        scoreTracks(
+          flattenPlaylists(playlists)
+        )
+      ),
+      maxPerArtist
+    )
+  );
+}

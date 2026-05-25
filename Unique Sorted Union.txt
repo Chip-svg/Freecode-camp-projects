@@ -1,0 +1,17 @@
+// Unique Sorted Union
+
+function uniteUnique(...arrays) {
+ const result = [];
+
+ for (const arr of arrays) {
+ for (const value of arr) {
+ if (!result.includes(value)) {
+  result.push(value);
+ }
+ }
+
+ }
+ return result;
+}
+
+console.log(uniteUnique[1, 2, 4], [2, 3, 5])

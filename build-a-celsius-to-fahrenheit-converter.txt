@@ -1,0 +1,13 @@
+** start of script.js **
+
+function convertCtoF(celsius) {
+ return celsius * (9/5) + 32; 
+}
+
+console.log(convertCtoF(0));
+console.log(convertCtoF(0));
+console.log(convertCtoF(0));
+console.log(convertCtoF(0));
+
+** end of script.js **
+
